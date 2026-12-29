@@ -179,3 +179,8 @@ small .dot{margin-right:5px}
 #profileBtn{position:relative}
 .badge{position:absolute;top:-7px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#d6204f;color:#fff;font:700 12px/20px Quicksand,system-ui;text-align:center}
 .badge[hidden]{display:none}
+
+/* keep buttons clear of the hosting badge in the bottom-right corner; set --badge to 0px if it is turned off */
+:root{--badge:68px}
+main{padding-bottom:max(var(--badge),env(safe-area-inset-bottom),10px)}
+.modal{padding-bottom:max(var(--badge),14px)}
