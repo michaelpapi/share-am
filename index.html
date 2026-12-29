@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Share Am</title>
+<meta name="claude:search" content="Share Am is a cartoon food-sharing game. Players swipe to cut dishes, drag pieces to family plates and score on how fairly they shared, across four buffet levels.">
+<meta name="description" content="Cut it, serve it, keep the family happy.">
+<meta name="theme-color" content="#6d1fb0">
+<meta property="og:title" content="Share Am">
+<meta property="og:description" content="Can you share the food fairly?">
+<meta property="og:image" content="https://share-am.netlify.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<section id="home">
+  <div class="tools"><button class="icon" data-mute aria-label="Sound"></button></div>
+  <div id="hero" aria-hidden="true"></div>
+  <h1 data-text="Share Am">Share Am</h1>
+  <p class="tag">Cut it, serve it, keep the family happy.</p>
+  <div class="start">
+    <button class="go" id="resume" hidden>Continue<small id="resumeInfo"></small></button>
+    <button id="newGame">New game</button>
+  </div>
+  <nav><button class="chip" id="rankBtn"><i class="dot" id="rankDot"></i>My rank</button><button class="chip" id="boardBtn">Leaderboard</button><button class="chip" id="profileBtn">Profile</button></nav>
+  <p class="small"><a href="privacy.html" style="color:inherit">Privacy policy</a></p>
+</section>
+
+<section id="map" hidden>
+  <header><button class="icon" id="mapBack" aria-label="Back">✕</button><h2>Pick a level</h2><span></span></header>
+  <div class="path"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M32 83 C32 70 68 74 68 60 S32 51 32 37 S68 28 68 14"/></svg><div id="nodes"></div></div>
+</section>
+
+<section id="game" hidden>
+  <header>
+    <button class="icon" id="back" aria-label="Back to menu">✕</button>
+    <div class="titles"><div id="dishName"></div><div id="goal"></div></div>
+    <button class="icon" id="help" aria-label="How to play">?</button>
+  </header>
+  <div id="timer"><span aria-hidden="true">⏰</span><div id="bar"><div id="fill"></div></div></div>
+  <div id="used" hidden><img id="usedIcon" alt=""><div><i id="usedFill"></i></div><b id="usedText"></b></div>
+  <div class="strip"><button class="chip" data-nums><i></i> Numbers</button><div id="dots" aria-hidden="true"></div><button class="chip" data-mute aria-label="Sound"></button></div>
+  <div id="stage"><canvas id="c" aria-label="Food table and plates"></canvas></div>
+  <p id="say" aria-live="polite"></p>
+  <div class="row"><button id="redo">↺ Redo</button><button id="take" hidden>Take back</button><button id="done" class="go">✓ Serve up</button></div>
+  <div id="sheet" class="modal" hidden><div class="box">
+    <div id="sheetBody"></div>
+    <div class="row"><button id="retry">Try again</button><button id="next" class="go"></button></div>
+  </div></div>
+  <div id="howto" class="modal" hidden><div class="box">
+    <div id="howtoBody"></div>
+    <button id="gotIt" class="go"></button>
+  </div></div>
+</section>
+
+<section id="final" hidden>
+  <h2 id="finalTitle"></h2>
+  <div class="stars" id="finalStars"></div>
+  <div class="big" id="finalScore"></div>
+  <ul id="finalList"></ul>
+  <p class="small" id="finalNote"></p>
+  <button class="go" id="share">Share my score card</button>
+  <img id="cardImg" alt="Your score card" hidden>
+  <p class="small" id="cardHint" hidden>Press and hold the card to save it.</p>
+  <div class="row"><button id="again">Play again</button><button id="menu">Menu</button></div>
+</section>
+<div id="board" class="modal" hidden><div class="box"><div id="boardBody"></div><button id="boardClose">Close</button></div></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/art.js"></script>
+<script src="js/config.js"></script>
+<script src="js/core.js"></script>
+<script src="js/rank.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/online.js"></script>
+</body>
+</html>

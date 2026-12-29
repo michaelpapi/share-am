@@ -1,0 +1,17 @@
+# database script holds the hidden rank rule
+*.sql
+supabase/
+
+# secrets
+.env
+.env.*
+
+# editor and system clutter
+.vscode/
+.DS_Store
+Thumbs.db
+
+# local leftovers
+*.zip
+*.mp4
+__pycache__/
