@@ -11,6 +11,17 @@ const online = (() => {
   const send = (fn, args) => { if (db && user) call(fn, args).then(apply).catch(e => console.warn(e)) };
   const note = t => { const n = $('boardNote'); if (n) n.textContent = t };
 
+  /* the number on the Profile button: streak invites waiting for an answer */
+  async function badge() {
+    let n = 0;
+    try { if (user) n = (await call('my_streaks')).filter(s => s.state === 'invite_in').length }
+    catch (e) { return }
+    if (!user) n = 0;
+    $('inviteBadge').textContent = n;
+    $('inviteBadge').hidden = !n;
+    $('profileBtn').setAttribute('aria-label', n ? `Profile, ${n} streak ${n === 1 ? 'invite' : 'invites'}` : 'Profile');
+  }
+
   async function signIn() {
     /* Google refuses to sign in inside the browsers built into X, WhatsApp, Instagram etc. */
     if (/Twitter|FBAN|FBAV|Instagram|WhatsApp|; wv\)/i.test(navigator.userAgent)) return note('Open this page in Chrome or Safari to sign in with Google.');
@@ -114,11 +125,12 @@ const online = (() => {
     } catch (e) {}
   }
   async function refresh(session) {
-    if (!session) { user = null; return }
+    if (!session) { user = null; return badge() }
     try { apply(await call('me')) } catch (e) { console.warn(e) }
     /* back from Google, or a session that arrived after a shared profile opened */
     const wanted = store.get('view', null) || (!$('board').hidden && viewing);
     store.set('view', null);
+    badge();
     if (user && wanted) view(wanted, back || board);
   }
 
@@ -133,13 +145,16 @@ const online = (() => {
     db.auth.onAuthStateChange((ev, s) => setTimeout(() => { if (ev !== 'TOKEN_REFRESHED') refresh(s) }, 0));
   }
 
+  /* look again when the player returns to the home screen or to the app */
+  new MutationObserver(() => { if (!$('home').hidden) badge() }).observe($('home'), { attributeFilter: ['hidden'] });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) badge() });
   $('boardBtn').onclick = board;
   $('rankBtn').onclick = () => open(rank.ladder(user?.username || 'Player'));
   $('profileBtn').onclick = profile;
   $('board').addEventListener('input', e => { if (e.target.id === 'find') { clearTimeout(timer); timer = setTimeout(rows, 300) } });
   $('board').addEventListener('click', async e => {
     const s = e.target.closest('[data-scope]'), a = e.target.closest('[data-act]')?.dataset.act;
-    if (e.target.closest('#boardClose')) { $('board').hidden = true; viewing = null }
+    if (e.target.closest('#boardClose')) { $('board').hidden = true; viewing = null; badge() }
     if (s) { scope = s.dataset.scope; board() }
     const pick = e.target.closest('.pick');
     if (pick) { const from = pick.dataset.from; view({ p_name: pick.dataset.who }, from === 'me' ? profile : from ? () => people(from) : board) }
@@ -161,7 +176,7 @@ const online = (() => {
     }
     if (a === 'streak') {
       btn.disabled = true;
-      try { await call('streak_action', { p_name: btn.dataset.who, p_action: btn.dataset.what }); if (btn.isConnected) viewing ? view(viewing) : profile() }
+      try { await call('streak_action', { p_name: btn.dataset.who, p_action: btn.dataset.what }); badge(); if (btn.isConnected) viewing ? view(viewing) : profile() }
       catch (x) { btn.disabled = false; note(/already have 5|follow each other/.test(x.message) ? x.message + '.' : 'That did not work. Try again.') }
     }
     if (a === 'in') signIn();
